@@ -59,29 +59,28 @@ jobs:
       - name: Rename & Prepare APK
         run: |
           mkdir -p build-output
-          cp android/app/build/outputs/apk/debug/app-debug.apk build-output/NexusCopilot-v2.0.0.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk build-output/NexusCopilot-v2.1.0.apk
 
       - name: Upload APK as Workflow Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NexusCopilot-Android-v2.0.0-APK
-          path: build-output/NexusCopilot-v2.0.0.apk
+          name: NexusCopilot-Android-v2.1.0-APK
+          path: build-output/NexusCopilot-v2.1.0.apk
           retention-days: 30
 
       - name: Create GitHub Release with APK
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
         with:
-          tag_name: v2.0.0-${{ github.run_number }}
-          name: Nexus Copilot Android v2.0.0 (Build ${{ github.run_number }})
+          tag_name: v2.1.0-${{ github.run_number }}
+          name: Nexus Copilot Android v2.1.0 (Build ${{ github.run_number }})
           body: |
-            ## Nexus Copilot v2.0.0 — مخصص بالكامل لـ Nexus ContractGuard
-            - تطبيق نظيف وخفيف (أصغر بـ 76% من النسخة السابقة) بدون أي مشتتات.
-            - مساعد ذكي مطّلع على حالة الأداة، الاختبارات (`1205/1205`)، التسعير (`$199/$299`)، قواعد `Rule 1.6`، وحل `SMTP 554`.
-            - استوديو كتابة إيميلات وردود جاهزة بالذكاء الاصطناعي + مكتبة قوالب بلمسة واحدة.
-            - متابعة المهام المتبقية وسجل المحامين والردود.
+            ## Nexus Copilot v2.1.0 — الأيقونة الجديدة وحماية بصمة الجهاز
+            - تطبيق أيقونة Nexus Copilot الجديدة (خلفية داكنة `#06141d` ورمز متوهج) على كافة مقاسات أندرويد.
+            - إضافة حماية أصلية ببصمة الجهاز (`AndroidX BiometricPrompt`) مع بديل رمز/نمط الهاتف وإخفاء المعاينة في التطبيقات الحديثة (`FLAG_SECURE`).
+            - زر تفعيل/إيقاف البصمة وقفل فوري داخل الإعدادات.
             - موقّع بنفس المفتاح الدائم (`debug.keystore`) لتقبل التحديث مباشرة فوق النسخة السابقة.
-          files: build-output/NexusCopilot-v2.0.0.apk
+          files: build-output/NexusCopilot-v2.1.0.apk
           draft: false
           prerelease: false
         env:
