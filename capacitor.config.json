@@ -1,6 +1,6 @@
 {
   "appId": "com.aqliya.hq",
-  "appName": "Moha Agent",
+  "appName": "Nexus Copilot",
   "webDir": "dist",
   "bundledWebRuntime": false,
   "server": {
